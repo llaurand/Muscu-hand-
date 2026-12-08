@@ -124,7 +124,7 @@ ul{padding-left:20px;margin:6px 0}
  <div class="card hero"><p class="mut" style="margin:0">Protéines aujourd'hui</p><p class="big" id="ptot">0 g</p><div class="bar" style="background:rgba(255,255,255,.2)"><i id="pbar" style="width:0"></i></div><p class="mut" style="margin:0">Objectif : 90 à 110 g par jour</p></div>
  <div class="card"><h3>J'ai mangé…</h3><p class="mut">Touche ce que tu manges, ça s'additionne. Remis à zéro chaque jour.</p><div class="foods" id="foods"></div>
  <div class="row" style="margin-top:12px"><button class="btn s" id="pundo">Annuler le dernier</button><button class="btn s" id="preset">Remettre à 0</button></div><ul class="hist" id="plog" style="margin-top:10px"></ul></div>
- <div class="seg" id="mseg" role="group" aria-label="Moment"><button data-m="matin" aria-pressed="true">Matin</button><button data-m="midi" aria-pressed="false">Midi</button><button data-m="soir" aria-pressed="false">Soir</button><button data-m="coll" aria-pressed="false">Collation</button></div>
+ <div class="seg" id="mseg" role="group" aria-label="Moment"><button data-m="matin" aria-pressed="true">Matin</button><button data-m="midi" aria-pressed="false">Midi</button><button data-m="soir" aria-pressed="false">Soir</button><button data-m="coll" aria-pressed="false">Collation</button><button data-m="rec" aria-pressed="false">Recettes</button></div>
  <div class="card" id="meals"></div>
  <div class="card"><h3>Les jours de séance</h3><ul>
  <li><b>2 à 3 h avant</b> : un repas avec des féculents (riz, pâtes, pain, pommes de terre) pour avoir de l'énergie.</li>
@@ -160,7 +160,7 @@ ul{padding-left:20px;margin:6px 0}
  <div class="card"><h3>Collation type</h3><p class="mut">Après la séance ou dans l'après-midi · ≈ 20 g de protéines, ≈ 400 kcal · plus d'idées dans l'onglet Repas</p><ul><li>2 c. à soupe du mix (30 g) + 3 g de créatine</li><li>200 ml de boisson à l'avoine ou à l'amande + 1 yaourt de brebis</li><li>1 banane ou 40 g de flocons d'avoine</li></ul></div>
  <div class="card"><h3>Compléments</h3><ul><li><b>Créatine</b> : 3 g par jour, tous les jours, sans phase de charge. Bois bien. Le +1 à 2 kg du début, c'est de l'eau dans les muscles.</li><li><b>Mix Alter Nutrition</b> : 6,6 g de protéines par portion, 3 portions par jour maximum. Pour la suite, une protéine en poudre classique (20-25 g par dose) sera plus rentable.</li></ul></div>
  <div class="card"><h3>Calcul des charges</h3><ul><li>À la fin des séries d'un exercice, touche ton <b>ressenti</b> : Facile (3 répétitions ou plus en réserve), Parfait (1-2), Dur (0).</li><li><b>Facile</b> et toutes les séries faites : +2 paliers. <b>Parfait</b> : +1 palier. <b>Dur</b> ou séries ratées : même charge.</li><li>Palier : +2,5 kg à la barre et aux machines, +2 kg par haltère, +5 kg au hip thrust et à l'abduction. Haut du corps : jamais plus d'1 palier à la fois.</li><li>S4 et S7 : −10 % automatiquement. S5 : +1 palier en plus sur les exercices passés en 5 × 4.</li><li>Haut du corps : si l'épaule tire, garde la même charge, même si l'appli propose plus.</li></ul></div>
- <div class="card"><h3>Séance F · Fessiers (samedi, option)</h3><ul><li>Objectif : <b>prise de masse des fessiers</b>. Environ 45 min, des séries de 10 à 20 répétitions.</li><li>Pour que ça marche : charge qui augmente chaque semaine, et manger assez (onglet Repas). Compte 3 à 6 mois pour voir la différence.</li><li>Fais-la si tes jambes sont fraîches après le hand du vendredi.</li><li>C'est elle <b>ou</b> la séance terrain, pas les deux.</li><li>Pas de séance F en S4 ni en S7.</li></ul></div>
+ <div class="card"><h3>Séance F · Fessiers (samedi, option)</h3><ul><li>Commence toujours par les <b>ponts fessiers avec élastique</b> de l'échauffement : tu sentiras mieux tes fessiers ensuite.</li><li>Objectif : <b>prise de masse des fessiers</b>. Environ 45 min, des séries de 10 à 20 répétitions.</li><li>Pour que ça marche : charge qui augmente chaque semaine, et manger assez (onglet Repas). Compte 3 à 6 mois pour voir la différence.</li><li>Fais-la si tes jambes sont fraîches après le hand du vendredi.</li><li>C'est elle <b>ou</b> la séance terrain, pas les deux.</li><li>Pas de séance F en S4 ni en S7.</li></ul></div>
  <div class="card"><h3>Les règles</h3><ul>
  <li><b>Pas d'échec en haut du corps</b> : garde 1 à 2 répétitions en réserve pour gagner de la force sans prendre de volume.</li>
  <li><b>Épaule</b> : douleur au-dessus de 3/10, ou plus forte le lendemain → remplace l'exercice et parles-en à ton kiné.</li>
@@ -217,13 +217,13 @@ const cpBase={u:[['r',84,90,34,8],['r',90,98,4,32],['r',110,98,4,32]],e1:[16,128
 const A=[
 {id:'squat',n:'Squat arrière',s:'4 × 5-6',r:'2-3 min',c:['Pieds largeur d’épaules, pointes légèrement ouvertes','Descends en poussant les fesses en arrière, genoux dans l’axe des pieds','Remonte en poussant fort dans le sol, dos gainé'],
  P:[{...stand,e1:[48,60],w1:[56,47],o:[['c',58,47,10]]},{h:[76,62],n:[68,73],p:[48,100],k1:[78,106],f1:[62,130],e1:[56,84],w1:[64,72],o:[['c',66,72,10]]}]},
-{id:'rdl',n:'Soulevé de terre roumain',s:'3 × 8',r:'2 min',c:['Genoux légèrement fléchis, ils bougent à peine','Recule les fesses : la barre glisse le long des cuisses','Arrête-toi quand l’arrière des cuisses tire, dos plat'],
+{id:'rdl',n:'Soulevé de terre roumain',s:'3 × 8',r:'2 min',c:['Genoux légèrement fléchis, ils bougent à peine','Recule les fesses le plus loin possible : la barre glisse le long des cuisses','Arrête-toi quand l’arrière des cuisses tire, dos plat. Remonte en serrant les fesses','Prise qui lâche ? Mains en pronation, serre fort la barre, ou utilise des sangles'],
  P:[{...stand,e1:[62,67],w1:[63,84],o:[['c',63,86,10]]},{h:[92,64],n:[80,70],p:[46,84],k1:[56,107],f1:[58,130],e1:[80,88],w1:[78,104],o:[['c',78,106,10]]}]},
-{id:'bulgare',n:'Fentes bulgares',s:'3 × 8 / jambe',r:'1 min 30',c:['Pied arrière posé sur le banc, buste légèrement penché en avant (plus de fessiers)','Descends en contrôlant, genou arrière vers le sol','Pousse dans le talon avant pour remonter'],
+{id:'bulgare',n:'Fentes bulgares',s:'3 × 8 / jambe',r:'1 min 30',c:['Grand pas : pied avant loin du banc. Buste penché en avant (environ 30°) pour les fessiers','Descends en contrôlant, poids sur le talon avant, genou avant au-dessus de la cheville','Pousse dans le talon avant pour remonter'],
  P:[{h:[60,32],n:[60,46],p:[58,80],k1:[72,102],f1:[78,130],k2:[44,98],f2:[30,110],e1:[56,62],w1:[56,78],o:[['d',56,80]],u:[['r',6,110,34,20]]},{h:[59,50],n:[58,62],p:[56,96],k1:[80,100],f1:[80,130],k2:[44,120],f2:[30,110],e1:[56,78],w1:[56,94],o:[['d',56,96]],u:[['r',6,110,34,20]]}]},
 {id:'rowing',n:'Rowing haltère un bras',s:'4 × 5-6',r:'2 min',c:['Genou et main sur le banc, dos plat','Tire le coude vers la hanche','Serre l’omoplate en haut, redescends lentement'],
  P:M({...rowBase,e1:[72,96],w1:[72,112],o:[['d',72,114]]},{e1:[60,70],w1:[66,86],o:[['d',66,88]]})},
-{id:'dc',n:'Développé couché haltères, prise neutre',s:'4 × 5-6',r:'2 min',c:['Paumes face à face : plus doux pour l’épaule','Omoplates serrées et collées au banc','Descends contrôlé, sans forcer si l’épaule tire'],
+{id:'dc',n:'Développé couché haltères, prise neutre',s:'4 × 5-6',r:'2 min',c:['Paumes face à face : plus doux pour l’épaule. Coudes à 45° du corps, pas collés','Omoplates serrées et collées au banc, poitrine sortie','Descends les haltères jusqu’aux côtés de la poitrine (étirement des pecs), puis pense « serrer les pecs » en poussant, sans verrouiller les coudes en haut'],
  P:M({h:[96,97],n:[84,100],p:[48,100],k1:[28,92],f1:[24,130],e1:[84,84],w1:[84,66],o:[['d',84,64]],u:benchDC},{e1:[72,108],w1:[80,90],o:[['d',80,88]]})},
 {id:'legcurl',n:'Leg curl allongé (ou nordic)',s:'3 × 6-8',r:'1 min 30',c:['Hanches collées au banc','Ramène les talons vers les fesses','Redescends lentement, en 3 s'],
  P:M({...lcBase,f1:[8,97],o:[['c',8,93,5]]},{f1:[34,74],o:[['c',36,70,5]]})},
@@ -233,13 +233,13 @@ const A=[
 const B=[
 {id:'box',n:'Box jump',s:'4 × 4',r:'1 min 30',c:['Pars d’un demi-squat, bras en arrière','Saute en lançant les bras, atterris souplement, genoux fléchis','Redescends en marchant, jamais en sautant'],
  P:[{h:[52,64],n:[48,74],p:[30,100],k1:[52,108],f1:[40,130],e1:[34,86],w1:[22,96],u:[['r',80,100,38,30]]},{h:[74,26],n:[72,38],p:[66,70],k1:[80,82],f1:[70,100],e1:[82,50],w1:[92,48],u:[['r',50,100,44,30]]}]},
-{id:'skater',n:'Skater jumps',s:'3 × 5 / côté',r:'1 min',c:['Saute sur le côté, d’une jambe à l’autre','Atterris sur une jambe et tiens 2 s','Le genou reste dans l’axe du pied'],
+{id:'skater',n:'Skater jumps',s:'3 × 5 / côté',r:'1 min',c:['Saute sur le côté, d’une jambe à l’autre','Atterris sur une jambe, genou souple, et tiens 2 s','Le genou reste dans l’axe du pied. Pas de poids : pour progresser, saute plus loin ou tiens 3 s'],
  P:[{h:[54,42],n:[52,54],p:[46,86],k1:[42,108],f1:[40,130],k2:[54,108],f2:[62,124],e1:[38,70],w1:[30,84],e2:[64,64],w2:[74,72],nf:1},{h:[74,42],n:[76,54],p:[80,86],k1:[84,108],f1:[86,130],k2:[72,108],f2:[62,124],e1:[88,70],w1:[96,84],e2:[64,64],w2:[54,72],nf:1}]},
-{id:'hip',n:'Hip thrust',s:'4 × 8-10',r:'2 min',c:['Haut du dos sur le banc, barre sur les hanches avec une mousse','Monte jusqu’à aligner épaules, hanches et genoux','Serre fort les fessiers 1 s en haut, menton rentré'],
+{id:'hip',n:'Hip thrust',s:'4 × 8-10',r:'2 min',c:['Pieds réglés pour qu’en haut tes tibias soient verticaux. Avant des cuisses ? Recule un peu les pieds. Arrière des cuisses ? Rapproche-les','Pousse dans les talons, monte jusqu’à aligner épaules, hanches et genoux','En haut : rentre le bassin, menton rentré, serre fort les fessiers 1 s'],
  P:[{h:[16,90],n:[26,96],p:[52,118],k1:[74,104],f1:[80,130],e1:[38,108],w1:[50,112],o:[['c',54,110,9]],u:[['r',2,98,26,32]]},{h:[16,90],n:[26,95],p:[58,96],k1:[80,94],f1:[80,130],e1:[40,100],w1:[56,92],o:[['c',58,87,9]],u:[['r',2,98,26,32]]}]},
-{id:'lat',n:'Fente latérale haltère',s:'3 × 8 / côté',r:'1 min 30',c:['Pieds très écartés, haltère contre la poitrine','Assieds-toi sur une jambe, l’autre reste tendue','Pousse pour revenir au centre'],
+{id:'lat',n:'Fente latérale haltère',s:'3 × 8 / côté',r:'1 min 30',c:['Pieds très écartés, pointes vers l’avant, haltère contre la poitrine','Recule les fesses comme pour t’asseoir sur une chaise, buste penché, poids sur le talon : le genou ne dépasse pas les orteils','Pousse dans le talon pour revenir au centre. Gêne à l’extérieur de la cuisse ? Descends moins bas'],
  P:[{h:[60,38],n:[60,50],p:[60,84],k1:[46,107],f1:[36,130],k2:[74,107],f2:[84,130],e1:[52,66],w1:[60,58],e2:[68,66],w2:[60,58],o:[['d',60,56]],nf:1,eq:1},{h:[72,56],n:[72,68],p:[76,100],k1:[52,115],f1:[28,130],k2:[98,108],f2:[96,130],e1:[66,82],w1:[74,76],e2:[82,82],w2:[74,76],o:[['d',74,74]],nf:1,eq:1}]},
-{id:'tirage',n:'Tractions ou tirage vertical, prise neutre',s:'4 × 5-6',r:'2 min',c:['Poitrine sortie, buste légèrement en arrière','Tire la barre vers le haut de la poitrine','Remonte en contrôlant, sans hausser les épaules'],
+{id:'tirage',n:'Tractions ou tirage vertical, prise neutre',s:'4 × 5-6',r:'2 min',c:['Bien calée sous les boudins, buste légèrement en arrière','Mains comme des crochets (pouce au-dessus de la barre), sans serrer fort : les bras ne font que tenir','Descends d’abord les épaules, puis tire les coudes vers tes poches. Remonte lentement (2 s)'],
  P:M({...latBase,e1:[44,46],w1:[50,28],o:[['l',52,0,52,26],['b',28,26,76,26]]},{e1:[38,90],w1:[50,76],o:[['l',52,0,52,76],['b',28,76,76,76]]})},
 {id:'landmine',n:'Landmine press, un bras',s:'3 × 6 / bras',r:'1 min 30',c:['Barre calée au sol dans un coin ou un support','Pousse vers le haut et vers l’avant depuis l’épaule','Trajectoire plus douce pour l’épaule qu’un développé militaire'],
  P:M({...lmBase,e1:[52,64],w1:[64,52],o:[['b',64,52,118,128],['c',64,52,6]]},{e1:[70,44],w1:[82,34],o:[['b',82,34,118,128],['c',82,34,6]]})},
@@ -268,6 +268,8 @@ const WU=[
  P:M({...sym,u:[['r',10,4,100,126]],h:[60,38],n:[60,50],p:[60,84],k1:[54,107],f1:[52,130],k2:[66,107],f2:[68,130],e1:[42,54],w1:[40,36],e2:[78,54],w2:[80,36]},{e1:[44,32],w1:[52,14],e2:[76,32],w2:[68,14]})},
 {id:'rotext',n:'Rotations externes avec élastique',s:'2 × 15 / bras',r:'—',c:['Coude collé au corps, plié à 90°','Ouvre l’avant-bras vers l’extérieur, sans décoller le coude','Reviens lentement, en contrôlant l’élastique'],
  P:M({...sym,u:[['r',110,30,8,100]],h:[60,38],n:[60,50],p:[60,84],k1:[54,107],f1:[52,130],k2:[66,107],f2:[68,130],e1:[48,68],w1:[62,74],e2:[72,68],w2:[74,84],o:[['e',62,74,110,72]]},{e1:[48,68],w1:[30,72],o:[['e',30,72,110,72]]})},
+{id:'pont',n:'Ponts fessiers, élastique aux genoux',s:'2 × 15',r:'—',c:['Allongée sur le dos, pieds proches des fesses, élastique au-dessus des genoux','Monte les hanches en poussant les genoux vers l’extérieur','Serre les fesses 2 s en haut : tu dois les sentir, pas l’arrière des cuisses'],
+ P:M({nf:1,h:[12,122],n:[24,124],p:[52,124],k1:[74,104],f1:[86,128],e1:[36,128],w1:[48,128]},{n:[24,122],p:[56,102],k1:[78,96],o:[['e',76,94,80,98]]})},
 {id:'chasse',n:'Pas chassés, élastique aux genoux',s:'2 × 10 / côté',r:'—',c:['Mini-élastique au-dessus des genoux, en demi-squat','Pas sur le côté, les genoux poussent vers l’extérieur','Garde l’élastique tendu tout le temps'],
  P:M({...sym,h:[60,46],n:[60,58],p:[60,90],k1:[52,108],f1:[52,130],k2:[68,108],f2:[68,130],e1:[48,72],w1:[52,86],e2:[72,72],w2:[68,86],o:[['e',52,108,68,108]]},{h:[66,46],n:[66,58],p:[66,90],k1:[52,108],f1:[46,130],k2:[80,108],f2:[86,130],e1:[54,72],w1:[58,86],e2:[78,72],w2:[74,86],o:[['e',52,108,80,108]]})}
 ];
@@ -278,20 +280,20 @@ const ls={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.pa
 
 
 const F=[
-{id:'hipu',n:'Hip thrust sur une jambe',s:'4 × 10-12 / jambe',r:'1 min 30',c:['Haut du dos sur le banc, un pied au sol, l’autre genou ramené vers toi','Pousse dans le talon et monte les hanches bien droites','Serre la fesse 2 s en haut. Plus dur : un haltère sur la hanche'],
- P:[{h:[16,90],n:[26,96],p:[52,118],k1:[74,104],f1:[80,130],k2:[62,98],f2:[74,92],e1:[36,106],w1:[46,112],u:[['r',2,98,26,32]]},{h:[16,90],n:[26,95],p:[58,96],k1:[80,94],f1:[80,130],k2:[70,78],f2:[84,72],e1:[40,100],w1:[54,96],u:[['r',2,98,26,32]]}]},
-{id:'stepup',n:'Step-up sur banc, haltères',s:'4 × 10 / jambe',r:'1 min 30',c:['Pied entier sur un banc ou une box à hauteur de genou','Pousse seulement avec la jambe du haut, sans t’aider du pied au sol','Redescends lentement, en 2 à 3 s'],
- P:[{u:[['r',66,96,40,34]],h:[44,38],n:[44,50],p:[44,84],k1:[64,76],f1:[72,96],k2:[44,107],f2:[42,130],e1:[44,66],w1:[44,82],o:[['d',44,84]]},{u:[['r',66,96,40,34]],h:[80,10],n:[80,22],p:[80,56],k1:[81,76],f1:[80,96],k2:[74,76],f2:[72,96],e1:[80,38],w1:[80,54],o:[['d',80,56]]}]},
+{id:'hip2',n:'Hip thrust à la barre (léger)',s:'4 × 12-15',r:'1 min 30',c:['Pieds réglés pour qu’en haut tes tibias soient verticaux. Avant des cuisses ? Recule un peu les pieds. Arrière des cuisses ? Rapproche-les','Pousse dans les talons. Plus léger que jeudi : les 2-3 dernières répétitions doivent être vraiment dures','En haut : rentre le bassin, menton rentré, serre fort les fessiers 2 s'],
+ P:[{h:[16,90],n:[26,96],p:[52,118],k1:[74,104],f1:[80,130],e1:[38,108],w1:[50,112],o:[['c',54,110,9]],u:[['r',2,98,26,32]]},{h:[16,90],n:[26,95],p:[58,96],k1:[80,94],f1:[80,130],e1:[40,100],w1:[56,92],o:[['c',58,87,9]],u:[['r',2,98,26,32]]}]},
+{id:'fentearr',n:'Fente arrière haltères, buste penché',s:'3 × 10 / jambe',r:'1 min 30',c:['Haltères en main, recule une jambe et descends','Buste penché en avant (environ 30°), poids sur le talon de la jambe avant','Remonte en poussant dans ce talon : tu dois sentir la fesse de la jambe avant'],
+ P:[{h:[56,36],n:[56,48],p:[56,82],k1:[58,106],f1:[56,130],e1:[56,64],w1:[56,80],o:[['d',56,82]]},{h:[74,54],n:[68,64],p:[54,94],k1:[78,104],f1:[76,130],k2:[38,124],f2:[18,128],e1:[66,82],w1:[66,98],o:[['d',66,100]]}]},
 {id:'abd',n:'Abduction à la machine',s:'4 × 15-20',r:'1 min',c:['Assise bien au fond, buste légèrement penché en avant','Écarte les genoux le plus loin possible','Dernière série : va jusqu’à ce que tu ne puisses plus, c’est sans risque pour l’épaule'],
  P:M({...sym,u:[['r',46,36,28,56],['r',36,90,48,8],['r',56,98,8,32]],h:[60,40],n:[60,52],p:[60,88],k1:[48,98],f1:[48,126],k2:[72,98],f2:[72,126],e1:[48,70],w1:[44,90],e2:[72,70],w2:[76,90],o:[['c',42,98,5],['c',78,98,5]]},{k1:[34,96],f1:[38,126],k2:[86,96],f2:[82,126],o:[['c',28,96,5],['c',92,96,5]]})},
-{id:'kick',n:'Kickback à la poulie',s:'3 × 12-15 / jambe',r:'1 min',c:['Sangle à la cheville, mains sur la machine, buste légèrement penché','Pousse la jambe vers l’arrière avec la fesse, sans cambrer','Contrôle le retour, le genou reste presque tendu'],
- P:M({eq:1,nf:1,u:[['r',104,10,8,120]],h:[86,46],n:[78,54],p:[56,80],k2:[58,104],f2:[60,130],e1:[92,62],w1:[104,62],k1:[52,104],f1:[48,126],o:[['l',48,126,104,124]]},{k1:[36,96],f1:[18,108],o:[['l',18,108,104,124]]})},
-{id:'hyper',n:'Extension lombaire 45° (fessiers)',s:'3 × 12-15',r:'1 min',c:['Bassin juste au-dessus du coussin, dos légèrement arrondi','Remonte en serrant les fesses, sans cambrer','Arrête-toi quand le corps est aligné. Plus dur : un disque contre la poitrine'],
+{id:'kick2',n:'Kickback genou plié à la poulie',s:'3 × 12-15 / jambe',r:'1 min',c:['Sangle à la cheville, poulie en bas, buste penché, mains sur la machine, dos plat et ventre serré','Garde le genou plié à 90° et pousse le talon vers le plafond en serrant la fesse','Arrête quand la cuisse est dans l’alignement du dos : plus haut, c’est le dos qui travaille. Charge légère'],
+ P:M({eq:1,nf:1,u:[['r',104,10,8,120]],h:[86,46],n:[78,54],p:[56,80],k2:[58,104],f2:[60,130],e1:[92,62],w1:[104,62],k1:[56,104],f1:[38,108],o:[['l',38,108,104,124]]},{k1:[34,84],f1:[30,60],o:[['l',30,60,104,124]]})},
+{id:'hyper',n:'Extension lombaire 45° (fessiers)',s:'4 × 12-15',r:'1 min',c:['Pieds légèrement ouverts, bassin juste au-dessus du coussin, dos un peu arrondi tout le long','Remonte en serrant les fesses, pas en tirant avec l’arrière des cuisses, sans cambrer','Arrête-toi quand le corps est aligné. Plus dur : un disque contre la poitrine'],
  P:M({nf:1,u:[['b',20,128,56,92],['b',48,98,62,84]],h:[80,118],n:[72,108],p:[52,84],k1:[36,104],f1:[22,124],e1:[66,100],w1:[72,94]},{h:[84,42],n:[78,52],e1:[72,64],w1:[76,58]})}
 ];
-Object.assign(DUO,{hipu:[1,'','Exercice principal : commence par lui'],stepup:[2,'Abduction machine'],abd:[2,'Step-up'],kick:[3,'Extension lombaire'],hyper:[3,'Kickback poulie']});
-const INC={squat:2.5,rdl:2.5,bulgare:2,rowing:2,dc:2,legcurl:2.5,hip:5,lat:2,tirage:2.5,landmine:2.5,facepull:2.5,mollets:2.5,hipu:2,stepup:2,abd:5,kick:2.5,hyper:2.5};
-const UP=['rowing','dc','tirage','landmine','facepull'];const DB=['bulgare','dc','lat','stepup','rowing'],HEAVY5=['squat','rowing','dc','tirage','landmine'];
+Object.assign(DUO,{hip2:[1,'','Exercice principal. Prends 2 min de repos avant le duo suivant'],fentearr:[2,'Abduction machine'],abd:[2,'Fente arrière'],kick2:[3,'Extension lombaire'],hyper:[3,'Kickback genou plié']});
+const INC={squat:2.5,rdl:2.5,bulgare:2,rowing:2,dc:2,legcurl:2.5,hip:5,lat:2,tirage:2.5,landmine:2.5,facepull:2.5,mollets:2.5,hip2:5,stepup:2,fentearr:2,abd:5,kick:2.5,kick2:2.5,hyper:2.5};
+const UP=['rowing','dc','tirage','landmine','facepull'];const DB=['bulgare','dc','lat','stepup','rowing','fentearr'],HEAVY5=['squat','rowing','dc','tirage','landmine'];
 const ALL=[...A,...B,...F];
 const FEEL={e:'Facile',p:'Parfait',d:'Dur'};
 const num=v=>{v=String(v||'').replace(/,/g,'.');const x=v.match(/(\d+(?:\.\d+)?)\s*[x×*]\s*(\d+(?:\.\d+)?)/i);if(x)return +x[2];const m=v.match(/\d+(?:\.\d+)?/);return m?+m[0]:null};
@@ -407,11 +409,11 @@ const renderLog=()=>{for(const [id,L] of [['logA',A],['logB',B],['logF',F]]){
 
 
 /* ---------- repas ---------- */
-const FOODS=[['Œufs × 2',12],['Poulet 120 g',30],['Thon, 1 petite boîte',20],['Saumon 120 g',25],['Steak haché 100 g',21],['Jambon × 2 tranches',12],['Sardines, 1 boîte',15],['Lentilles 200 g',18],['Pois chiches 200 g',14],['Mix Alter 30 g',13],['Yaourt de brebis',6],['Chèvre 30 g',6],['Tofu 100 g · soja',12],['Lait de soja 250 ml · soja',8],['Quinoa 150 g',6],['Pain × 2 tranches',5],['Amandes 30 g',6],['Houmous 50 g',4]];
+const FOODS=[['Nutripure 30 g (1 dose)',23],['Nutripure 15 g (½ dose)',12],['Œuf × 1',6],['Blanc de dinde 120 g',28],['Poulet rôti, 1 cuisse',25],['Cabillaud 150 g',27],['Crevettes 100 g',20],['Maquereau, 1 boîte',18],['Jambon cru × 3 tranches',13],['Haricots rouges 200 g',14],['Pâtes 100 g (crues)',13],['Riz 100 g (cru)',7],['Flocons d’avoine 40 g',5],['Graines de courge 30 g',9],['Beurre de cacahuète 15 g',4],['Fromage de brebis 30 g',7],['Mix Alter 15 g',7],['Plat de resto avec viande/poisson',30],['Œufs × 2',12],['Poulet 120 g',30],['Thon, 1 petite boîte',20],['Saumon 120 g',25],['Steak haché 100 g',21],['Jambon × 2 tranches',12],['Sardines, 1 boîte',15],['Lentilles 200 g',18],['Pois chiches 200 g',14],['Mix Alter 30 g',13],['Yaourt de brebis',6],['Chèvre 30 g',6],['Tofu 100 g · soja',12],['Lait de soja 250 ml · soja',8],['Quinoa 150 g',6],['Pain × 2 tranches',5],['Amandes 30 g',6],['Houmous 50 g',4]];
 const MEALS={matin:[
  ['Ton classique, renforcé','Chocolat Bonjour au lait d’avoine + créatine, 2 tartines de chèvre, 2 œufs brouillés au micro-ondes (1 min 30).',25],
- ['Smoothie mangue-banane','Mix 30 g + 200 ml de boisson à l’avoine + mangue surgelée + banane + 40 g de flocons + créatine. Avec un yaourt de brebis à côté.',22,'après séance'],
- ['Porridge express','50 g de flocons + boisson à l’amande, 2 min au micro-ondes, puis mix 30 g, banane et amandes.',22],
+ ['Smoothie mangue-banane','Protéine Nutripure 30 g + 200 ml de boisson à l’avoine + mangue surgelée + banane + 40 g de flocons + créatine. Avec un yaourt de brebis à côté.',32,'après séance'],
+ ['Porridge express','50 g de flocons + boisson à l’amande, 2 min au micro-ondes, puis Nutripure 30 g, banane et amandes.',32],
  ['Tartines salées','Pain complet + houmous + 2 œufs durs (cuits à l’avance) + 1 tranche de jambon.',25]],
 midi:[
  ['Bowl thon-riz','Riz précuit 2 min + thon (bocal en verre si possible) + maïs + avocat + filet d’huile d’olive.',28,'avant séance'],
@@ -423,8 +425,18 @@ soir:[
  ['Omelette complète','Omelette de 3 œufs + jambon ou chèvre + pain + salade.',28],
  ['Steak-pommes de terre','Steak haché à la poêle + pommes de terre au micro-ondes (5 min) + légumes surgelés.',28,'après séance'],
  ['Poêlée poulet-légumes','Émincé de poulet + légumes surgelés + riz ou nouilles précuits, sauce soja légère.',32,'après séance']],
+rec:[
+ ['Choco-banane','Nutripure 30 g + 250 ml de boisson à l’avoine + 1 banane + 1 c. de cacao non sucré + 1 c. de miel. Mixe 30 s.',24,'le préféré'],
+ ['Mangue-banane','Nutripure 30 g + 200 ml de boisson à l’avoine + 150 g de mangue surgelée + 1 banane.',24],
+ ['Ananas-coco','Nutripure 30 g + 150 ml de boisson coco + 50 ml d’eau + 150 g d’ananas + 1 c. de miel + glaçons.',23],
+ ['Pêche-abricot','Nutripure 30 g + 200 ml de boisson à l’amande + 2 pêches ou 4 abricots (surgelés ou au sirop égouttés).',23],
+ ['Lassi au yaourt de brebis','1 yaourt de brebis + 100 ml de boisson à l’avoine + Nutripure 15 g + 1 c. de miel + un peu de jus de citron.',18],
+ ['Porridge protéiné','40 g de flocons + boisson à l’avoine, 2 min au micro-ondes. Ensuite seulement : Nutripure 30 g, banane écrasée, cannelle.',30],
+ ['Yaourt de brebis boosté','1 yaourt de brebis + Nutripure 15 g + 1 c. de miel + fruits rouges.',18],
+ ['Compote protéinée','1 compote + Nutripure 15 g + une poignée d’amandes.',14],
+ ['Chocolat Bonjour protéiné','Ton chocolat du matin + Nutripure 15 g + ta créatine. Mélange bien.',13]],
 coll:[
- ['Shaker récup','Mix 30 g + boisson à l’avoine + banane + créatine.',14,'après séance'],
+ ['Shaker récup','Protéine Nutripure 30 g + boisson à l’avoine + banane + créatine.',24,'après séance'],
  ['Œufs-pain','2 œufs durs + 1 tranche de pain + 1 fruit.',15,'après séance'],
  ['Salé rapide','2 tranches de jambon + crackers + 1 compote.',13],
  ['Sucré','Yaourt de brebis + amandes + miel.',12]]};
@@ -435,7 +447,7 @@ const renderMeals=()=>{const L=ls.get(dkey(),[]),tot=L.reduce((a,i)=>a+FOODS[i][
  $('foods').innerHTML=FOODS.map(([n,g],i)=>`<button class="chip" type="button" data-food="${i}">${n}<small>+${g} g</small></button>`).join('');
  $('plog').innerHTML=L.length?L.map(i=>`<li>${FOODS[i][0]} · ${FOODS[i][1]} g</li>`).join(''):'<li class="mut">Rien pour l’instant.</li>';
  document.querySelectorAll('#mseg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mom));
- $('meals').innerHTML=MEALS[mom].map(([t,d,g,tag])=>`<div class="meal"><b>${t}</b>${tag?`<span class="tagm">${tag}</span>`:''}<p>${d}</p><p class="mut">≈ ${g} g de protéines · moins de 10 min</p></div>`).join('')};
+ $('meals').innerHTML=(mom==='rec'?'<p class="mut" style="margin:0">Astuce : d’abord le liquide, puis la poudre, et mixe ou secoue 30 s. Ajoute ta créatine dans n’importe laquelle.</p>':'')+MEALS[mom].map(([t,d,g,tag])=>`<div class="meal"><b>${t}</b>${tag?`<span class="tagm">${tag}</span>`:''}<p>${d}</p><p class="mut">≈ ${g} g de protéines · moins de 10 min</p></div>`).join('')};
 $('foods').addEventListener('click',e=>{const b=e.target.closest('[data-food]');if(!b)return;const L=ls.get(dkey(),[]);L.push(+b.dataset.food);ls.set(dkey(),L);renderMeals()});
 $('pundo').addEventListener('click',()=>{const L=ls.get(dkey(),[]);L.pop();ls.set(dkey(),L);renderMeals()});
 $('preset').addEventListener('click',()=>{ls.set(dkey(),[]);renderMeals()});
