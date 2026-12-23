@@ -150,7 +150,7 @@ ul{padding-left:20px;margin:6px 0}
  <tr><td><b>S7</b><br><span class="mut">4 → 8 janv.</span></td><td>Reprise : seulement la séance B allégée (2 séries, sans finisher), au plus tard 48 h avant le match.</td></tr>
  </tbody></table></div>
  <div class="card"><h3>Charges de départ</h3><table><tbody>
- <tr><td>Squat arrière</td><td class="n">20 → 30-40 kg</td></tr><tr><td>Soulevé de terre roumain</td><td class="n">30-40 kg</td></tr><tr><td>Fentes bulgares</td><td class="n">2 × 6-8 kg</td></tr><tr><td>Hip thrust</td><td class="n">40-60 kg</td></tr><tr><td>Rowing haltère</td><td class="n">10-12 kg</td></tr><tr><td>Développé couché haltères</td><td class="n">2 × 10 kg</td></tr><tr><td>Tirage vertical</td><td class="n">25-35 kg</td></tr><tr><td>Landmine press</td><td class="n">barre + 5 kg</td></tr>
+ <tr><td>V-Squat (machine)</td><td class="n">24,5 kg à vide → + disques</td></tr><tr><td>Soulevé de terre roumain</td><td class="n">30-40 kg</td></tr><tr><td>Fentes bulgares</td><td class="n">2 × 6-8 kg</td></tr><tr><td>Hip thrust</td><td class="n">40-60 kg</td></tr><tr><td>Rowing haltère</td><td class="n">10-12 kg</td></tr><tr><td>Développé couché haltères</td><td class="n">2 × 10 kg</td></tr><tr><td>Tirage vertical</td><td class="n">25-35 kg</td></tr><tr><td>Landmine press</td><td class="n">barre + 5 kg</td></tr>
  </tbody></table></div>
  <div class="card"><h3>Nutrition · 1m70, 57 kg</h3><ul>
  <li><b>Énergie</b> : ta dépense est d'environ 2 200 à 2 500 kcal par jour. Vise +200 à 300 kcal.</li>
@@ -216,6 +216,8 @@ const lmBase={h:[62,38],n:[60,50],p:[54,84],k1:[66,106],f1:[72,130],k2:[42,108],
 const cpBase={u:[['r',84,90,34,8],['r',90,98,4,32],['r',110,98,4,32]],e1:[16,128],w1:[30,129],nf:1};
 
 const A=[
+{id:'vsquat',n:'V-Squat (machine)',s:'4 × 6-8',r:'2-3 min',c:['Dos collé au dossier, épaules sous les boudins. Pieds largeur d’épaules, pointes un peu ouvertes, placés haut sur la plateforme (plus de fessiers)','Déverrouille la sécurité, puis descends en 3 s jusqu’aux cuisses au moins parallèles','Remonte en poussant dans tout le pied, sans verrouiller les genoux. Remets la sécurité à la fin','Note la charge totale : machine (24,5 kg) + disques'],
+ P:[{u:[['b',30,8,46,96],['b',58,128,96,116]],h:[52,26],n:[54,38],p:[50,72],k1:[62,96],f1:[76,120],e1:[60,48],w1:[58,38]},{u:[['b',30,8,46,96],['b',58,128,96,116]],h:[40,54],n:[44,66],p:[38,96],k1:[70,90],f1:[76,120],e1:[50,74],w1:[48,64]}]},
 {id:'squat',n:'Squat arrière',s:'4 × 5-6',r:'2-3 min',c:['Pieds largeur d’épaules, pointes légèrement ouvertes','Descends en poussant les fesses en arrière, genoux dans l’axe des pieds','Remonte en poussant fort dans le sol, dos gainé'],
  P:[{...stand,e1:[48,60],w1:[56,47],o:[['c',58,47,10]]},{h:[76,62],n:[68,73],p:[48,100],k1:[78,106],f1:[62,130],e1:[56,84],w1:[64,72],o:[['c',66,72,10]]}]},
 {id:'rdl',n:'Soulevé de terre roumain',s:'3 × 8',r:'2 min',c:['Genoux légèrement fléchis, ils bougent à peine','Recule les fesses le plus loin possible : la barre glisse le long des cuisses','Arrête-toi quand l’arrière des cuisses tire, dos plat. Remonte en serrant les fesses','Prise qui lâche ? Mains en pronation, serre fort la barre, ou utilise des sangles'],
@@ -253,7 +255,7 @@ const B=[
 ];
 
 
-const DUO={squat:[1,'','Pendant la pause : hanches 90/90, en douceur'],rdl:[2,'Pallof press'],pallof:[2,'Soulevé de terre roumain'],rowing:[3,'Développé couché'],dc:[3,'Rowing haltère'],bulgare:[4,'Rotations externes élastique'],legcurl:[5,''],box:[1,'','Pendant la pause : wall slides'],skater:[2,''],hip:[3,'Face pull'],facepull:[3,'Hip thrust'],tirage:[4,'Fente latérale'],lat:[4,'Tirage vertical'],landmine:[5,'Mollets debout'],mollets:[5,'Landmine press'],cop:[6,'','En fin de séance']};
+const DUO={vsquat:[1,'','Pendant la pause : hanches 90/90, en douceur'],rdl:[2,'Pallof press'],pallof:[2,'Soulevé de terre roumain'],rowing:[3,'Développé couché'],dc:[3,'Rowing haltère'],bulgare:[4,'Rotations externes élastique'],legcurl:[5,''],box:[1,'','Pendant la pause : wall slides'],skater:[2,''],hip:[3,'Face pull'],facepull:[3,'Hip thrust'],tirage:[4,'Fente latérale'],lat:[4,'Tirage vertical'],landmine:[5,'Mollets debout'],mollets:[5,'Landmine press'],cop:[6,'','En fin de séance']};
 const byDuo=(a,b)=>DUO[a.id][0]-DUO[b.id][0];
 const sym={eq:1,nf:1};
 const WU=[
@@ -287,15 +289,25 @@ const F=[
  P:[{h:[56,36],n:[56,48],p:[56,82],k1:[58,106],f1:[56,130],e1:[56,64],w1:[56,80],o:[['d',56,82]]},{h:[74,54],n:[68,64],p:[54,94],k1:[78,104],f1:[76,130],k2:[38,124],f2:[18,128],e1:[66,82],w1:[66,98],o:[['d',66,100]]}]},
 {id:'abd',n:'Abduction à la machine',s:'4 × 15-20',r:'1 min',c:['Assise bien au fond, buste légèrement penché en avant','Écarte les genoux le plus loin possible','Dernière série : va jusqu’à ce que tu ne puisses plus, c’est sans risque pour l’épaule'],
  P:M({...sym,u:[['r',46,36,28,56],['r',36,90,48,8],['r',56,98,8,32]],h:[60,40],n:[60,52],p:[60,88],k1:[48,98],f1:[48,126],k2:[72,98],f2:[72,126],e1:[48,70],w1:[44,90],e2:[72,70],w2:[76,90],o:[['c',42,98,5],['c',78,98,5]]},{k1:[34,96],f1:[38,126],k2:[86,96],f2:[82,126],o:[['c',28,96,5],['c',92,96,5]]})},
+{id:'pont1',n:'Pont fessier sur une jambe',s:'3 × 12-15 / jambe',r:'1 min',c:['Allongée sur le dos, un pied au sol près des fesses, l’autre jambe tendue en l’air','Pousse dans le talon et monte les hanches bien droites, sans tourner le bassin','Serre la fesse 2 s en haut, redescends lentement. Facile ? Pose un haltère sur la hanche'],
+ P:M({nf:1,h:[12,122],n:[24,124],p:[52,124],k1:[74,104],f1:[86,128],k2:[76,112],f2:[100,104],e1:[36,128],w1:[48,128]},{n:[24,122],p:[56,102],k1:[78,96],k2:[80,92],f2:[104,84]})},
 {id:'kick2',n:'Kickback genou plié à la poulie',s:'3 × 12-15 / jambe',r:'1 min',c:['Sangle à la cheville, poulie en bas, buste penché, mains sur la machine, dos plat et ventre serré','Garde le genou plié à 90° et pousse le talon vers le plafond en serrant la fesse','Arrête quand la cuisse est dans l’alignement du dos : plus haut, c’est le dos qui travaille. Charge légère'],
  P:M({eq:1,nf:1,u:[['r',104,10,8,120]],h:[86,46],n:[78,54],p:[56,80],k2:[58,104],f2:[60,130],e1:[92,62],w1:[104,62],k1:[56,104],f1:[38,108],o:[['l',38,108,104,124]]},{k1:[34,84],f1:[30,60],o:[['l',30,60,104,124]]})},
 {id:'hyper',n:'Extension lombaire 45° (fessiers)',s:'4 × 12-15',r:'1 min',c:['Pieds légèrement ouverts, bassin juste au-dessus du coussin, dos un peu arrondi tout le long','Remonte en serrant les fesses, pas en tirant avec l’arrière des cuisses, sans cambrer','Arrête-toi quand le corps est aligné. Plus dur : un disque contre la poitrine'],
  P:M({nf:1,u:[['b',20,128,56,92],['b',48,98,62,84]],h:[80,118],n:[72,108],p:[52,84],k1:[36,104],f1:[22,124],e1:[66,100],w1:[72,94]},{h:[84,42],n:[78,52],e1:[72,64],w1:[76,58]})}
 ];
-Object.assign(DUO,{hip2:[1,'','Exercice principal. Prends 2 min de repos avant le duo suivant'],fentearr:[2,'Abduction machine'],abd:[2,'Fente arrière'],kick2:[3,'Extension lombaire'],hyper:[3,'Kickback genou plié']});
-const INC={squat:2.5,rdl:2.5,bulgare:2,rowing:2,dc:2,legcurl:2.5,hip:5,lat:2,tirage:2.5,landmine:2.5,facepull:2.5,mollets:2.5,hip2:5,stepup:2,fentearr:2,abd:5,kick:2.5,kick2:2.5,hyper:2.5};
-const UP=['rowing','dc','tirage','landmine','facepull'];const DB=['bulgare','dc','lat','stepup','rowing','fentearr'],HEAVY5=['squat','rowing','dc','tirage','landmine'];
+Object.assign(DUO,{hip2:[1,'','Exercice principal. Prends 2 min de repos avant le duo suivant'],fentearr:[2,'Abduction machine'],abd:[2,'Fente arrière'],pont1:[3,'Extension lombaire'],hyper:[3,'Pont fessier ou kickback']});
+const INC={squat:2.5,vsquat:5,rdl:2.5,bulgare:2,rowing:2,dc:2,legcurl:2.5,hip:5,lat:2,tirage:2.5,landmine:2.5,facepull:2.5,mollets:2.5,hip2:5,stepup:2,fentearr:2,abd:5,kick:2.5,kick2:2.5,pont1:2,hyper:2.5};
+const UP=['rowing','dc','tirage','landmine','facepull'];const DB=['bulgare','dc','lat','stepup','rowing','fentearr'],HEAVY5=['squat','vsquat','rowing','dc','tirage','landmine'];
 const ALL=[...A,...B,...F];
+const ALTS={vsquat:['squat','Squat à la barre','squat'],squat:['vsquat','V-Squat (machine)','squat'],pont1:['kick2','Kickback à la poulie','fess'],kick2:['pont1','Pont fessier sur une jambe','fess']};
+const ALTDEF={squat:'vsquat',fess:'pont1'};
+Object.assign(DUO,{squat:[1,'','Pendant la pause : hanches 90/90, en douceur'],kick2:[3,'Extension lombaire']});
+const pick=g=>ls.raw('var-'+g)||ALTDEF[g];
+const act=L=>L.filter(x=>!ALTS[x.id]||x.id===pick(ALTS[x.id][2]));
+const Aact=()=>act(A);
+const setAlt=id=>ls.rawSet('var-'+ALTS[id][2],id);
+const altBtn=x=>ALTS[x.id]?`<button class="chip" type="button" data-alt="${ALTS[x.id][0]}" style="margin:0 0 8px">Passer à : ${ALTS[x.id][1]}</button>`:'';
 const FEEL={e:'Facile',p:'Parfait',d:'Dur'};
 const num=v=>{v=String(v||'').replace(/,/g,'.');const x=v.match(/(\d+(?:\.\d+)?)\s*[x×*]\s*(\d+(?:\.\d+)?)/i);if(x)return +x[2];const m=v.match(/\d+(?:\.\d+)?/);return m?+m[0]:null};
 const fmtKg=v=>String(+(+v).toFixed(2)).replace('.',',');
@@ -327,8 +339,8 @@ const DAYS=[['Lun',[['k','Kiné']]],['Mar',[['a','Séance A'],['h','+ hand si en
 const NAMES={A:'Séance A · Force',B:'Séance B · Explosivité',T:'Séance terrain',F:'Séance F · Fessiers'};
 const TER=[{id:'sprint',n:'Sprints 20 m',s:'10 rép.',c:'À fond, retour en marchant',sets:10},{id:'navette',n:'Navette 5-10-5 m',s:'6 rép.',c:'Appuis bas, pousse fort à chaque changement de direction',sets:6},{id:'feinte',n:'Feinte puis accélération sur 30 m',s:'6 rép.',c:'Comme une contre-attaque',sets:6},{id:'fin',n:'Finisher : fentes sautées',s:'6 × 20 s',c:'40 s de récupération entre chaque',sets:6,rest:40}];
 const FIN={id:'finB',n:'Finisher : fentes sautées',s:'6 × 20 s',c:'40 s de récupération entre chaque. À faire seulement si tu ne fais pas la séance terrain du samedi.',sets:6,rest:40};
-const nSets=x=>{if(x.sets)return x.sets;const m=x.s.match(/^(\d+)\s*×/);let n=m?+m[1]:1;if(wk===5)n=Math.max(1,n-1);if(wk===6&&['squat','rowing','dc','tirage','landmine'].includes(x.id))n=5;if(wk===7)n=Math.min(n,2);return n};
-const repsTxt=x=>{if(wk===6&&['squat','rowing','dc','tirage','landmine'].includes(x.id))return x.id==='landmine'?'5 × 4 / bras':'5 × 4';if(wk===5||wk===7){const m=x.s.match(/^(\d+)\s*×(.*)$/);if(m)return nSets(x)+' ×'+m[2]}return x.s};
+const nSets=x=>{if(x.sets)return x.sets;const m=x.s.match(/^(\d+)\s*×/);let n=m?+m[1]:1;if(wk===5)n=Math.max(1,n-1);if(wk===6&&['squat','vsquat','rowing','dc','tirage','landmine'].includes(x.id))n=5;if(wk===7)n=Math.min(n,2);return n};
+const repsTxt=x=>{if(wk===6&&['squat','vsquat','rowing','dc','tirage','landmine'].includes(x.id))return x.id==='landmine'?'5 × 4 / bras':'5 × 4';if(wk===5||wk===7){const m=x.s.match(/^(\d+)\s*×(.*)$/);if(m)return nSets(x)+' ×'+m[2]}return x.s};
 const restSec=r=>{const m=(r||'').match(/(\d+)(?:-\d+)?\s*min(?:\s*(\d+))?/);return m?(+m[1])*60+(+(m[2]||0)):0};
 const kgKey=id=>`w${wk}-${id}`;
 
@@ -358,11 +370,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-start]');i
 let R=ls.get('cur',null);
 const steps=t=>{const out=[{k:'warm'}];
  if(t==='T')TER.forEach(x=>out.push({k:'simple',it:[x]}));
- else{const L=(t==='A'?A:t==='B'?B:F).slice().sort(byDuo);const g={};L.forEach(x=>{const n=DUO[x.id][0];(g[n]=g[n]||[]).push(x)});Object.keys(g).sort((a,b)=>a-b).forEach(n=>out.push({k:'duo',it:g[n]}));if(t==='B'&&wk!==7)out.push({k:'simple',it:[FIN]})}
+ else{const L=(t==='A'?Aact():t==='B'?B:act(F)).slice().sort(byDuo);const g={};L.forEach(x=>{const n=DUO[x.id][0];(g[n]=g[n]||[]).push(x)});Object.keys(g).sort((a,b)=>a-b).forEach(n=>out.push({k:'duo',it:g[n]}));if(t==='B'&&wk!==7)out.push({k:'simple',it:[FIN]})}
  out.push({k:'end'});return out};
 const startRun=t=>{R={t,i:0,done:{}};ls.set('cur',R);location.hash='seance';if(location.hash==='#seance')show('seance')};
 const setBtns=(id,n)=>`<div class="sets" role="group" aria-label="Séries">${Array.from({length:n},(_,i)=>`<button class="set" data-set="${id}-${i}" aria-pressed="${!!R.done[id+'-'+i]}">${i+1}</button>`).join('')}</div>`;
-const exBlock=x=>{const d=DUO[x.id];return`<div class="card ex"><h3>${x.n}</h3>${fig(x.P,x.n)}<div class="meta"><span class="pill">${repsTxt(x)}</span><span class="pill g">Repos ${x.r}</span></div>${d&&d[2]?`<p class="hint">${d[2]}</p>`:''}<details><summary>Consignes</summary><ol>${x.c.map(c=>`<li>${c}</li>`).join('')}</ol></details>${sugBox(x)}${setBtns(x.id,nSets(x))}<div class="kg"><label class="mut" for="kg-${x.id}">Charge S${wk}${DB.includes(x.id)?' (1 haltère)':''}</label><input id="kg-${x.id}" data-kg="${x.id}" inputmode="decimal" placeholder="${sug(x)?sug(x).v:'kg'}" value="${ls.raw(kgKey(x.id))}"></div>${feelBox(x)}</div>`};
+const exBlock=x=>{const d=DUO[x.id];return`<div class="card ex"><h3>${x.n}</h3>${fig(x.P,x.n)}<div class="meta"><span class="pill">${repsTxt(x)}</span><span class="pill g">Repos ${x.r}</span></div>${altBtn(x)}${d&&d[2]?`<p class="hint">${d[2]}</p>`:''}<details><summary>Consignes</summary><ol>${x.c.map(c=>`<li>${c}</li>`).join('')}</ol></details>${sugBox(x)}${setBtns(x.id,nSets(x))}<div class="kg"><label class="mut" for="kg-${x.id}">Charge S${wk}${DB.includes(x.id)?' (1 haltère)':''}</label><input id="kg-${x.id}" data-kg="${x.id}" inputmode="decimal" placeholder="${sug(x)?sug(x).v:'kg'}" value="${ls.raw(kgKey(x.id))}"></div>${feelBox(x)}</div>`};
 const renderRun=()=>{
  const el=$('run');
  if(!R){el.innerHTML=`<div class="card"><h3>Quelle séance ?</h3><p class="mut">${wk===7?'Semaine de reprise : seulement la séance B, allégée.':'Séance A le mardi, séance B le jeudi, terrain le samedi en option.'}</p><div style="display:grid;gap:10px;margin-top:10px"><button class="btn" data-start="A">Séance A · Force</button><button class="btn s" data-start="B">Séance B · Explosivité</button><button class="btn s" data-start="F">Séance F · Fessiers (samedi)</button><button class="btn s" data-start="T">Séance terrain</button></div></div>`;return}
@@ -376,6 +388,7 @@ const renderRun=()=>{
  el.innerHTML=`<div class="row" style="align-items:center"><h2 style="flex:3">${NAMES[R.t]}</h2><span class="mut" style="flex:1;text-align:right">Étape ${R.i+1}/${S.length}</span></div><div class="prog"><i style="width:${pct}%"></i></div>${body}<div class="row" style="margin-top:6px">${R.i>0?'<button class="btn s" id="prev">Précédent</button>':'<button class="btn s" id="quit">Quitter</button>'}${st.k!=='end'?'<button class="btn" id="next">Suivant</button>':''}</div>`;
 };
 $('run').addEventListener('click',e=>{const t=e.target;
+ const ab=t.closest('[data-alt]');if(ab){setAlt(ab.dataset.alt);renderRun();return}
  const fb=t.closest('[data-feel]');if(fb){const [id,f]=fb.dataset.feel.split('|');ls.set(`r${wk}-${id}`,{f,ok:okFor(id)});fb.parentElement.querySelectorAll('[data-feel]').forEach(b=>b.setAttribute('aria-pressed',b===fb));return}
  const ub=t.closest('[data-use]');if(ub){const id=ub.dataset.use,v=ub.dataset.v,inp=$('kg-'+id);if(inp)inp.value=v;ls.rawSet(kgKey(id),v);return}
  const sb=t.closest('[data-set]');if(sb){const k=sb.dataset.set;R.done[k]=!R.done[k];sb.setAttribute('aria-pressed',!!R.done[k]);ls.set('cur',R);const id=k.replace(/-\d+$/,''),r=ls.get(`r${wk}-${id}`,null);if(r){r.ok=okFor(id);ls.set(`r${wk}-${id}`,r)}return}
@@ -398,9 +411,10 @@ $('tplus').addEventListener('click',()=>{if(!tInt){tEnd=Date.now();$('timer').cl
 $('tstop').addEventListener('click',stopTimer);
 
 /* ---------- bibliothèque ---------- */
-const libCard=x=>{const d=DUO[x.id];return`<article class="card ex" style="margin:0"><h3>${x.n}</h3>${fig(x.P,x.n)}<div class="meta">${d?`<span class="pill d">Duo ${d[0]}${d[1]?' · avec '+d[1]:' · seul'}</span>`:''}<span class="pill">${x.s}</span>${x.r&&x.r!=='—'&&!WU.includes(x)?`<span class="pill g">Repos ${x.r}</span>`:''}</div>${d&&d[2]?`<p class="hint">${d[2]}</p>`:''}<ol>${x.c.map(c=>`<li>${c}</li>`).join('')}</ol></article>`};
+const libCard=x=>{const d=DUO[x.id];return`<article class="card ex" style="margin:0"><h3>${x.n}</h3>${fig(x.P,x.n)}<div class="meta">${d?`<span class="pill d">Duo ${d[0]}${d[1]?' · avec '+d[1]:' · seul'}</span>`:''}<span class="pill">${x.s}</span>${x.r&&x.r!=='—'&&!WU.includes(x)?`<span class="pill g">Repos ${x.r}</span>`:''}</div>${altBtn(x)}${d&&d[2]?`<p class="hint">${d[2]}</p>`:''}<ol>${x.c.map(c=>`<li>${c}</li>`).join('')}</ol></article>`};
 let lib='W';
-const renderLib=()=>{$('lib').innerHTML=(lib==='W'?WU:(lib==='A'?A:lib==='B'?B:F).slice().sort(byDuo)).map(libCard).join('');document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===lib))};
+const renderLib=()=>{$('lib').innerHTML=(lib==='W'?WU:(lib==='A'?Aact():lib==='B'?B:act(F)).slice().sort(byDuo)).map(libCard).join('');document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===lib))};
+$('lib').addEventListener('click',e=>{const b=e.target.closest('[data-alt]');if(b){setAlt(b.dataset.alt);renderLib()}});
 $('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){lib=b.dataset.g;renderLib()}});
 
 /* ---------- carnet ---------- */
